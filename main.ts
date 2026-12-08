@@ -20,4 +20,17 @@ const outDir = path.isAbsolute(outEnv) ? outEnv : path.join(botDir, outEnv);
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "entry.txt"), sentence, "utf8");
+
+const written = fs.readFileSync(path.join(outDir, "entry.txt"), "utf8");
+const expected = Array.from(sentence);
+const actual = Array.from(written);
+if (expected.length !== actual.length) {
+  throw new Error("written entry length mismatch");
+}
+for (let i = 0; i < expected.length; i++) {
+  if (expected[i] !== actual[i]) {
+    throw new Error("written entry does not match sentence");
+  }
+}
+
 console.log(sentence);
